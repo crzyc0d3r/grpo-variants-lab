@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.env
+artifacts/
+data/
+*.pt
+*.pth
+*.json
+index.html

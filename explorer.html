@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRPO variants · Learning from four replies</title>
+<style>
+:root{color-scheme:light;--ink:#12364b;--blue:#165c98;--teal:#007568;--muted:#4e6571;--pale:#e6f0f5;--line:#c1d6dc}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f8fa;color:var(--ink);font:17px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1190px;margin:auto;padding:clamp(20px,4vw,62px) 4%}
+h1,h2,h3,p,figure{margin:0}
+h1{font:normal clamp(2.4rem,5.1vw,4.4rem)/1.04 "Palatino Linotype",Georgia,serif;letter-spacing:-.04em;max-width:17em}
+h2{font-size:clamp(1.6rem,3vw,2.15rem);line-height:1.14;letter-spacing:-.035em}
+header p{margin-top:16px;color:var(--muted)}
+nav{display:grid;grid-template-columns:repeat(6,1fr);margin:30px 0 0;background:var(--pale);border-radius:12px 12px 0 0;overflow:hidden}
+button{font:inherit;font-weight:650;padding:14px 6px;cursor:pointer;border:0;color:inherit;background:transparent}
+button:hover{background:#d0e5ee}
+button[aria-pressed=true]{background:var(--ink);color:white}
+:focus-visible{outline:3px solid #e88829;outline-offset:-4px}
+article{display:grid;grid-template-columns:minmax(240px,1fr) 1.75fr;gap:4%;padding:clamp(20px,3.5vw,46px);background:white}
+section p,figcaption{color:var(--muted);margin:16px 0}
+#controls{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px;align-items:center}
+#controls button{font-size:.92rem;background:var(--pale);border-radius:7px;padding:9px 13px}
+#controls button[aria-pressed=true]{background:var(--teal)}
+#controls button:hover{box-shadow:inset 0 0 0 2px var(--teal)}
+input{width:100%;accent-color:var(--teal)}
+#insight{margin:23px 0 0;color:var(--ink);border-left:4px solid var(--teal);padding-left:16px;font-size:.97em}
+figure{min-width:0}
+.keys{display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:600;font-size:.92rem;margin:6px 0}
+.keys span:before{content:"";display:inline-block;background:var(--blue);width:16px;height:10px;border-radius:2px;margin-right:7px}
+.keys span+span:before{background:var(--teal)}
+.row{display:grid;align-items:center;grid-template-columns:26% 1fr;gap:3%;min-height:68px;border-bottom:1px solid var(--pale)}
+.row b{font-weight:600;font-size:1rem;overflow-wrap:anywhere}
+small{display:block;color:var(--muted);font-size:.84rem}
+.plot{display:grid;grid-template-columns:1fr 5.6em;align-items:center;row-gap:1px}
+.track{position:relative;height:22px;background:linear-gradient(to right,transparent calc(50% - 1px),#718b96 calc(50% - 1px),#718b96 50%,transparent 50%),repeating-linear-gradient(to right,#dfecef 0 1px,transparent 1px 25%)}
+.track i{position:absolute;height:15px;top:4px;background:var(--blue)}
+.track:nth-child(3) i{background:var(--teal)}
+.value{text-align:right;font-size:.93rem;font-variant-numeric:tabular-nums;font-weight:600;color:var(--blue)}
+.value:last-child{color:var(--teal)}
+figcaption{font-size:.88rem;margin:10px 0 0}
+aside{display:grid;grid-template-columns:1fr minmax(270px,40%);align-items:center;background:var(--ink);color:white;gap:6%;padding:26px 4%;border-radius:0 0 12px 12px}
+aside p{color:#d1e4eb;font-size:.95rem;margin-top:4px}
+#history{display:flex;align-items:flex-end;gap:4px;height:80px;border-bottom:1px solid #b6d3db}
+#history i{background:#74dcc3;flex:1;border-radius:3px 3px 0 0}
+#ends{display:flex;justify-content:space-between;font-size:.9rem;font-variant-numeric:tabular-nums;margin-top:4px}
+footer{font-size:.92rem;color:var(--muted);margin:16px 0}
+@media(max-width:800px){
+ nav{grid-template-columns:repeat(3,1fr)}
+ article,aside{grid-template-columns:1fr;gap:26px}
+ body{font-size:16px}
+}
+@media(max-width:480px){
+ nav button{font-size:.91rem}
+ .plot{grid-template-columns:1fr 4.55em}
+ .value{font-size:.82rem}
+ .row b{font-size:.84rem}
+ #controls button{font-size:.85rem;padding:10px}
+ .keys{font-size:.85rem}
+}
+</style>
+<main>
+<header>
+<h1>How much does a correct answer teach?</h1>
+<p>Ask for the capital of France four times. Explore how six policy updates use the replies.</p>
+</header>
+<nav aria-label="Select a policy method" id="methods"></nav>
+<article>
+<section>
+<h2 id="title"></h2>
+<p id="explain"></p>
+<div id="controls" role="group" aria-label="Change the example"></div>
+<p id="insight" aria-live="polite"></p>
+</section>
+<figure>
+<h3 id="metric"></h3>
+<div class="keys"><span id="first"></span><span id="second"></span></div>
+<div id="rows"></div>
+<figcaption id="caption"></figcaption>
+</figure>
+</article>
+<aside>
+<div><h3 id="training"></h3><p id="summary"></p></div>
+<div><div id="history" role="img"></div><div id="ends"></div></div>
+</aside>
+<footer>Each run starts with three equally likely cities and uses the same learning rate. The methods change the size of a step and how many samples it takes. These small runs illustrate the mechanics and cannot rank methods on a language model.</footer>
+</main>
+<script>
+const report = /*REPORT*/;
+const info = {
+ "GRPO": ["When everyone gets it right", "A correct city earns one point. Subtract the group mean and divide by its standard deviation to find the advantage. Try a perfect group.", "Score and advantage", "Reward", "GRPO advantage", "Zero is in the center. Positive advantages encourage a reply and negative ones discourage it."],
+ "Dr. GRPO": ["What does an extra word cost?", "Each word counts as one token. GRPO averages over the reply. Dr. GRPO divides by a fixed budget and skips scaling rewards by their standard deviation.", "Gradient per token", "GRPO", "Dr. GRPO", "The bars exclude the shared factor of ¼ for the group. Both policies start with identical probabilities."],
+ "DAPO": ["Which prompts earn a place?", "Two prompts must have a mix of correct and incorrect replies. Discard groups with identical scores, then refill the batch from the next prompt.", "Share of correct answers", "First score", "Kept score", "A discarded group contributes no samples. Each prompt gets four replies."],
+ "GSPO": ["One decision for the whole reply", "For “It is Paris”, the first word becomes half as likely and the second stays unchanged. Vary the last word’s probability ratio to see both clipping rules.", "Gradient by token", "GRPO", "GSPO", "Each bar measures the change in objective per unit of log probability. The advantage is +1."],
+ "CISPO": ["When does a gradient vanish?", "Paris had probability 0.40. Change its current probability and watch what happens above 0.48, where the ratio crosses 1.20.", "Gradient for a correct token", "GRPO", "CISPO", "The derivative is with respect to log probability at advantage +1. CISPO treats the clipped ratio as a constant."],
+ "GDPO": ["Which point matters more?", "Give one point for Paris and another for a JSON array containing a single string. GDPO standardizes each channel within a group, adds them and standardizes over the batch.", "Advantage by reply", "GRPO", "GDPO", "Each badge shows the points for the city and the format. This batch contains one group."]
+};
+const el = id => document.getElementById(id);
+function node(tag, cls, text) {
+ const x = document.createElement(tag);
+ if (cls) x.className=cls;
+ if (text!==undefined) x.textContent=text;
+ return x;
+}
+function choices(container, names, select) {
+ container.replaceChildren();
+ names.forEach((name,i)=>{
+   const b=node("button",null,name);
+   b.onclick=()=>select(i);
+   container.append(b);
+ });
+}
+function mark(container, idx){
+ Array.from(container.children).forEach((btn,j)=>btn.setAttribute("aria-pressed",String(j===idx)));
+}
+const methods=Object.keys(info);
+function selectMethod(index) {
+ mark(el("methods"),index);
+ const method=methods[index], cases=report.cases[method], controls=el("controls");
+ ["title","explain","metric","first","second","caption"].forEach((id,i)=>el(id).textContent=info[method][i]);
+ const max=Math.max(...cases.flatMap(c=>[...c.left,...c.right]).map(Math.abs));
+ function show(i) {
+  const c=cases[i];
+  if(method==="CISPO") el("probability").textContent="Current probability "+c.label;
+  else mark(controls,i);
+  el("insight").textContent=c.note;
+  el("rows").replaceChildren();
+  c.labels.forEach((label,j)=>{
+   const row=node("div","row"), entry=node("div"), plot=node("div","plot");
+   entry.append(node("b",null,label));
+   if(c.channels) entry.append(node("small",null,c.channels[j].join(" + ")));
+   if(c.ratios) entry.append(node("small",null,c.ratios[j]+"×"));
+   if(c.lengths) entry.append(node("small",null,c.lengths[j]===1?"1 token":c.lengths[j]+" tokens"));
+   if(c.kept) entry.append(node("small",null,c.kept.includes(label)?"Keep":"Discard"));
+   [c.left[j],c.right[j]].forEach((value,k)=>{
+    const track=node("div","track"), bar=node("i"), width=48*Math.abs(value)/max;
+    bar.style.width=width+"%";
+    bar.style.left=(value<0?50-width:50)+"%";
+    track.append(bar);
+    let text=(value>0?"+":"")+Number(value.toFixed(5));
+    if(c.kept) text=k && !c.kept.includes(label)?"Dropped":(value*100)+"%";
+    plot.append(track,node("span","value",text));
+   });
+   row.append(entry,plot);
+   el("rows").append(row);
+  });
+ }
+ if(method==="CISPO"){
+  const input=node("input"), label=node("label");
+  input.type="range";input.min=0;input.max=60;input.value=30;input.id="chance";
+  input.oninput=()=>show(Number(input.value));
+  label.htmlFor=input.id;label.id="probability";
+  controls.replaceChildren(label,input);
+  show(30);
+ } else {
+  choices(controls,cases.map(c=>c.label),show);
+  show(0);
+ }
+ const trace=report.training[method];
+ el("training").textContent=method+" on a three-city policy";
+ el("summary").textContent="The bars track the probability of Paris over 12 CPU training rounds. The policy used "+trace.groups_used+" groups from "+trace.groups_drawn+" draws, each with four one-word answers.";
+ el("history").replaceChildren();
+ const labels=trace.paris.map((p,j)=>{
+  const bar=node("i"), title="Round "+j+" · "+(100*p).toFixed(1)+"%";
+  bar.title=title;bar.style.height=(100*p)+"%";el("history").append(bar);
+  return title;
+ });
+ el("history").setAttribute("aria-label",labels.join(", "));
+ el("ends").replaceChildren(node("span",null,labels[0]), node("span",null,labels.at(-1)));
+}
+choices(el("methods"),methods,selectMethod);
+selectMethod(0);
+</script>
+</html>
