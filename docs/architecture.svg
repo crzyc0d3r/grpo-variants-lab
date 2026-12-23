@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 782" width="960" height="782" role="img" aria-labelledby="title desc" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+  <title id="title">Compare six policy updates on fixed replies and a three-city training loop.</title>
+  <desc id="desc">Fixed examples reveal token derivatives. Repeated groups of sampled city names train three logits. Each method converts rewards to advantages and applies its own objective. Results go to the terminal, an HTML explorer or JSON.</desc>
+  <rect x="1" y="1" width="958" height="780" rx="24" fill="#101b2a" stroke="#304157" stroke-width="2"/>
+  <rect x="285" y="25" width="390" height="58" rx="29" fill="#dae8fa" stroke="none" stroke-width="1.6"/>
+  <text x="503" y="62" font-size="25" font-weight="700" text-anchor="middle" fill="#10213a">Six policy updates</text>
+  <path d="M309.0 49v10" stroke="#13b6a4" stroke-width="3.7" fill="none"/>
+  <path d="M315.0 42v24" stroke="#13b6a4" stroke-width="3.7" fill="none"/>
+  <path d="M321.0 37v34" stroke="#13b6a4" stroke-width="3.7" fill="none"/>
+  <path d="M327.0 45v18" stroke="#13b6a4" stroke-width="3.7" fill="none"/>
+  <path d="M333.0 40v28" stroke="#13b6a4" stroke-width="3.7" fill="none"/>
+  <path d="M339.0 48v12" stroke="#13b6a4" stroke-width="3.7" fill="none"/>
+  <path d="M436 83 V101 Q436 113 422 113 H259 Q245 113 245 125 V133" stroke="#57e0cb" stroke-width="3" fill="none"/>
+  <polygon points="0,0 -7,-12 7,-12" fill="#57e0cb" transform="translate(245 143)"/>
+  <path d="M524 83 V101 Q524 113 538 113 H701 Q715 113 715 125 V133" stroke="#8eb5ff" stroke-width="3" fill="none"/>
+  <polygon points="0,0 -7,-12 7,-12" fill="#8eb5ff" transform="translate(715 143)"/>
+  <text x="245" y="179" font-size="29" font-weight="700" text-anchor="middle" fill="#57e0cb">Fixed replies</text>
+  <text x="715" y="179" font-size="29" font-weight="700" text-anchor="middle" fill="#8eb5ff">Sampled cities</text>
+  <text x="245" y="209" font-size="20" font-weight="400" text-anchor="middle" fill="#c0cfe2">Score four answers to one prompt.</text>
+  <text x="715" y="209" font-size="20" font-weight="400" text-anchor="middle" fill="#c0cfe2">Draw eight groups of four replies.</text>
+  <circle cx="108.5" cy="250" r="14" fill="#103633" stroke="#57e0cb" stroke-width="2"/>
+  <path d="M101.5 250l5 5 9 -10" stroke="#57e0cb" stroke-width="3" fill="none"/>
+  <text x="108.5" y="291" font-size="19" font-weight="600" text-anchor="middle" fill="#57e0cb">Paris</text>
+  <circle cx="199.5" cy="250" r="14" fill="#392a26" stroke="#ffad79" stroke-width="2"/>
+  <path d="M194.5 245l10 10m0 -10l-10 10" stroke="#ffad79" stroke-width="3" fill="none"/>
+  <text x="199.5" y="291" font-size="19" font-weight="600" text-anchor="middle" fill="#c0cfe2">Lyon</text>
+  <circle cx="290.5" cy="250" r="14" fill="#103633" stroke="#57e0cb" stroke-width="2"/>
+  <path d="M283.5 250l5 5 9 -10" stroke="#57e0cb" stroke-width="3" fill="none"/>
+  <text x="290.5" y="291" font-size="19" font-weight="600" text-anchor="middle" fill="#57e0cb">Paris</text>
+  <circle cx="381.5" cy="250" r="14" fill="#392a26" stroke="#ffad79" stroke-width="2"/>
+  <path d="M376.5 245l10 10m0 -10l-10 10" stroke="#ffad79" stroke-width="3" fill="none"/>
+  <text x="381.5" y="291" font-size="19" font-weight="600" text-anchor="middle" fill="#c0cfe2">Rome</text>
+  <rect x="594" y="227" width="20" height="12" rx="4" fill="#8eb5ff" stroke="none" stroke-width="1.6"/>
+  <rect x="594" y="245" width="20" height="12" rx="4" fill="#436596" stroke="none" stroke-width="1.6"/>
+  <rect x="594" y="263" width="20" height="12" rx="4" fill="#6894d9" stroke="none" stroke-width="1.6"/>
+  <rect x="594" y="281" width="20" height="12" rx="4" fill="#8eb5ff" stroke="none" stroke-width="1.6"/>
+  <rect x="629" y="227" width="20" height="12" rx="4" fill="#436596" stroke="none" stroke-width="1.6"/>
+  <rect x="629" y="245" width="20" height="12" rx="4" fill="#6894d9" stroke="none" stroke-width="1.6"/>
+  <rect x="629" y="263" width="20" height="12" rx="4" fill="#8eb5ff" stroke="none" stroke-width="1.6"/>
+  <rect x="629" y="281" width="20" height="12" rx="4" fill="#436596" stroke="none" stroke-width="1.6"/>
+  <rect x="664" y="227" width="20" height="12" rx="4" fill="#436596" stroke="none" stroke-width="1.6"/>
+  <rect x="664" y="245" width="20" height="12" rx="4" fill="#6894d9" stroke="none" stroke-width="1.6"/>
+  <rect x="664" y="263" width="20" height="12" rx="4" fill="#8eb5ff" stroke="none" stroke-width="1.6"/>
+  <rect x="664" y="281" width="20" height="12" rx="4" fill="#436596" stroke="none" stroke-width="1.6"/>
+  <rect x="699" y="227" width="20" height="12" rx="4" fill="#8eb5ff" stroke="none" stroke-width="1.6"/>
+  <rect x="699" y="245" width="20" height="12" rx="4" fill="#436596" stroke="none" stroke-width="1.6"/>
+  <rect x="699" y="263" width="20" height="12" rx="4" fill="#6894d9" stroke="none" stroke-width="1.6"/>
+  <rect x="699" y="281" width="20" height="12" rx="4" fill="#8eb5ff" stroke="none" stroke-width="1.6"/>
+  <rect x="734" y="227" width="20" height="12" rx="4" fill="#436596" stroke="none" stroke-width="1.6"/>
+  <rect x="734" y="245" width="20" height="12" rx="4" fill="#6894d9" stroke="none" stroke-width="1.6"/>
+  <rect x="734" y="263" width="20" height="12" rx="4" fill="#8eb5ff" stroke="none" stroke-width="1.6"/>
+  <rect x="734" y="281" width="20" height="12" rx="4" fill="#436596" stroke="none" stroke-width="1.6"/>
+  <rect x="769" y="227" width="20" height="12" rx="4" fill="#436596" stroke="none" stroke-width="1.6"/>
+  <rect x="769" y="245" width="20" height="12" rx="4" fill="#6894d9" stroke="none" stroke-width="1.6"/>
+  <rect x="769" y="263" width="20" height="12" rx="4" fill="#8eb5ff" stroke="none" stroke-width="1.6"/>
+  <rect x="769" y="281" width="20" height="12" rx="4" fill="#436596" stroke="none" stroke-width="1.6"/>
+  <rect x="804" y="227" width="20" height="12" rx="4" fill="#8eb5ff" stroke="none" stroke-width="1.6"/>
+  <rect x="804" y="245" width="20" height="12" rx="4" fill="#436596" stroke="none" stroke-width="1.6"/>
+  <rect x="804" y="263" width="20" height="12" rx="4" fill="#6894d9" stroke="none" stroke-width="1.6"/>
+  <rect x="804" y="281" width="20" height="12" rx="4" fill="#8eb5ff" stroke="none" stroke-width="1.6"/>
+  <rect x="839" y="227" width="20" height="12" rx="4" fill="#436596" stroke="none" stroke-width="1.6"/>
+  <rect x="839" y="245" width="20" height="12" rx="4" fill="#6894d9" stroke="none" stroke-width="1.6"/>
+  <rect x="839" y="263" width="20" height="12" rx="4" fill="#8eb5ff" stroke="none" stroke-width="1.6"/>
+  <rect x="839" y="281" width="20" height="12" rx="4" fill="#436596" stroke="none" stroke-width="1.6"/>
+  <path d="M245 310 V325 Q245 339 260 339 H395 Q410 339 410 353 V359" stroke="#57e0cb" stroke-width="3" fill="none"/>
+  <polygon points="0,0 -7,-12 7,-12" fill="#57e0cb" transform="translate(410 369)"/>
+  <path d="M715 310 V325 Q715 339 700 339 H565 Q550 339 550 353 V359" stroke="#8eb5ff" stroke-width="3" fill="none"/>
+  <polygon points="0,0 -7,-12 7,-12" fill="#8eb5ff" transform="translate(550 369)"/>
+  <rect x="189" y="372" width="582" height="82" rx="15" fill="#1e3147" stroke="#809bb8" stroke-width="1.6"/>
+  <text x="480" y="405" font-size="24" font-weight="700" text-anchor="middle" fill="#f1f5fc">Group rewards and advantages</text>
+  <text x="480" y="433" font-size="20" font-weight="400" text-anchor="middle" fill="#c0cfe2">Apply each method’s mask and objective.</text>
+  <path d="M436 454 V473 Q436 485 422 485 H259 Q245 485 245 497 V506" stroke="#57e0cb" stroke-width="3" fill="none"/>
+  <polygon points="0,0 -7,-12 7,-12" fill="#57e0cb" transform="translate(245 516)"/>
+  <path d="M524 454 V473 Q524 485 538 485 H701 Q715 485 715 497 V506" stroke="#8eb5ff" stroke-width="3" fill="none"/>
+  <polygon points="0,0 -7,-12 7,-12" fill="#8eb5ff" transform="translate(715 516)"/>
+  <text x="245" y="551" font-size="29" font-weight="700" text-anchor="middle" fill="#57e0cb">Inspect slopes</text>
+  <text x="715" y="551" font-size="29" font-weight="700" text-anchor="middle" fill="#8eb5ff">Update three logits</text>
+  <text x="245" y="582" font-size="20" font-weight="400" text-anchor="middle" fill="#c0cfe2">Compare token derivatives.</text>
+  <text x="715" y="582" font-size="20" font-weight="400" text-anchor="middle" fill="#c0cfe2">Two gradient steps per round.</text>
+  <path d="M149 616H341" stroke="#304157" stroke-width="2" fill="none"/>
+  <rect x="167" y="600" width="24" height="16" rx="3" fill="#57e0cb" stroke="none" stroke-width="1.6"/>
+  <rect x="211" y="616" width="24" height="16" rx="3" fill="#ffad79" stroke="none" stroke-width="1.6"/>
+  <rect x="255" y="600" width="24" height="16" rx="3" fill="#57e0cb" stroke="none" stroke-width="1.6"/>
+  <rect x="299" y="616" width="24" height="16" rx="3" fill="#ffad79" stroke="none" stroke-width="1.6"/>
+  <rect x="568" y="599" width="92" height="38" rx="10" fill="#192e4e" stroke="#456ca6" stroke-width="1.6"/>
+  <text x="614" y="625" font-size="18" font-weight="600" text-anchor="middle" fill="#8eb5ff">Paris</text>
+  <rect x="669" y="599" width="92" height="38" rx="10" fill="#192e4e" stroke="#456ca6" stroke-width="1.6"/>
+  <text x="715" y="625" font-size="18" font-weight="600" text-anchor="middle" fill="#8eb5ff">Lyon</text>
+  <rect x="770" y="599" width="92" height="38" rx="10" fill="#192e4e" stroke="#456ca6" stroke-width="1.6"/>
+  <text x="816" y="625" font-size="18" font-weight="600" text-anchor="middle" fill="#8eb5ff">Rome</text>
+  <path d="M877 617H906Q927 610 927 589V267Q927 245 905 245H878" stroke="#ffad79" stroke-width="3" fill="none" stroke-dasharray="8 8"/>
+  <polygon points="0,0 12,-7 12,7" fill="#ffad79" transform="translate(868 245)"/>
+  <text x="860" y="488" font-size="19" font-weight="600" text-anchor="middle" fill="#ffad79">12 rounds</text>
+  <path d="M245 650 V659 Q245 673 260 673 H325 Q340 673 340 687 V686" stroke="#57e0cb" stroke-width="3" fill="none"/>
+  <polygon points="0,0 -7,-12 7,-12" fill="#57e0cb" transform="translate(340 696)"/>
+  <path d="M715 650 V659 Q715 673 700 673 H635 Q620 673 620 687 V686" stroke="#8eb5ff" stroke-width="3" fill="none"/>
+  <polygon points="0,0 -7,-12 7,-12" fill="#8eb5ff" transform="translate(620 696)"/>
+  <rect x="162" y="699" width="636" height="58" rx="29" fill="#dae8fa" stroke="none" stroke-width="1.6"/>
+  <text x="480" y="736" font-size="23" font-weight="700" text-anchor="middle" fill="#10213a">Terminal summary   ·   Optional HTML and JSON</text>
+</svg>
