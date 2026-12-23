@@ -33,9 +33,9 @@ For each prompt, the basic advantage is the reward minus the group mean, divided
 
 Let $r$ denote the current probability of a sampled token divided by the frozen rollout probability, conditional on the same prefix. Let $A$ denote its reply advantage. The usual quantity to maximize per token is
 
-$$
+```math
 \min\left(rA,\; \operatorname{clip}(r,\ell,u)A\right).
-$$
+```
 
 The default interval is $[0.8,1.2]$. A positive advantage stops gaining above the upper cap, and a negative one stops gaining below the lower cap. GSPO replaces the token ratios with one ratio per reply, $\exp(\operatorname{mean}_t \log r_t)$. CISPO instead differentiates a weighted log probability with a detached clipped ratio. Its scalar objective value has different units. Compare the derivatives.
 
@@ -51,19 +51,7 @@ With seed 42 on PyTorch 2.9.1, GRPO raised the probability of Paris from 33.3% t
 
 ## Code map
 
-```mermaid
-flowchart LR
-    A[Example replies] --> B[Rewards by group]
-    C[Sampled cities] --> B
-    B --> D[Advantages and masked objectives]
-    D --> E[Autograd slopes]
-    D --> F[Update three logits]
-    F --> C
-    E --> G[Experiment results]
-    F --> G
-    G --> H[Offline HTML explorer]
-    G --> I[JSON and terminal output]
-```
+![Compare six policy updates on fixed replies and a three-city training loop.](docs/architecture.svg)
 
 | File | Role |
 | --- | --- |
